@@ -1,0 +1,9 @@
+# Dependencias de la aplicación e indexación, con las versiones utilizadas en las pruebas (Python 3.12).
+chromadb==1.5.9
+langchain-chroma==1.1.0
+langchain-core==1.6.12
+langchain-google-genai==4.4.2
+# Última versión de langchain-openai compatible con langchain-core 1.6.12.
+langchain-openai==1.7.2
+pydantic==2.14.2
+streamlit==1.68.0

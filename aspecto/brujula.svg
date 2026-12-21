@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100">
+  <!-- Esfera de la brújula: aro de latón, fondo de pergamino y marcas de grado
+       (un solo trazo discontinuo). La aguja es otra imagen: aguja.svg. -->
+  <circle r="47" fill="#c9a55a"/>
+  <circle r="43" fill="#f5efe1"/>
+  <circle r="40" fill="none" stroke="#1d3557" stroke-opacity="0.55" stroke-width="2.2" stroke-dasharray="0.6 3.6"/>
+  <!-- Rosa de los vientos: estrella diagonal y estrella de los puntos cardinales. -->
+  <polygon points="0,-5 15,-15 5,0 15,15 0,5 -15,15 -5,0 -15,-15" fill="#d8c49a" stroke="#1d3557" stroke-width="0.5"/>
+  <polygon points="0,-30 5,-5 30,0 5,5 0,30 -5,5 -30,0 -5,-5" fill="#e3d3ad" stroke="#1d3557" stroke-width="0.7"/>
+  <g font-family="Georgia, serif" font-size="8" font-weight="700" fill="#1d3557" text-anchor="middle" dominant-baseline="middle">
+    <text x="0" y="-33">N</text>
+    <text x="34" y="0.5">E</text>
+    <text x="0" y="34.5">S</text>
+    <text x="-34" y="0.5">O</text>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+# Tema visual de la aplicación («brújula y mapa de ruta»). Streamlit lo lee al
+# arrancar, también en Streamlit Community Cloud. Aquí no hay credenciales: la
+# API key se escribe en la barra lateral y nunca se guarda.
+[theme]
+base = "light"
+# Óxido para el botón principal y las pestañas; tinta azul para el texto.
+primaryColor = "#a8461f"
+backgroundColor = "#f5efe1"
+secondaryBackgroundColor = "#ebe1c8"
+textColor = "#1f2a44"
+borderColor = "#d8c9a3"
+baseRadius = "0.6rem"
+showWidgetBorder = true
+# Títulos con letra de carta antigua; el resto, la letra por defecto.
+headingFont = "serif"

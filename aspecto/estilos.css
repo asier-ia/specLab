@@ -1,0 +1,230 @@
+/* Estilos de 101_SpecLab: «brújula y mapa de ruta».
+   app.py los carga con st.html(ESTILOS). Solo cambian el aspecto: todo el
+   comportamiento está en Python. Los colores base están en .streamlit/config.toml.
+
+   Paleta:  tinta #1d3557 (azul marino) · pergamino #f5efe1 · latón #c9a55a
+            óxido #a8461f (rutas y botón principal) · musgo #3f7d5c (pasos hechos) */
+
+/* ---------- Cabecera: brújula, título y ruta de pasos ---------- */
+/* Fondo de carta náutica: cuadrícula de meridianos y paralelos sobre azul marino,
+   con unas curvas de nivel en la esquina. Todo con degradados, sin imágenes. */
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 1.3rem;
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  border: 1px solid #c9a55a;
+  color: #f5efe1;
+  background:
+    repeating-radial-gradient(circle at 96% 130%, transparent 0 22px,
+                              rgba(201, 165, 90, 0.13) 22px 23px),
+    linear-gradient(rgba(245, 239, 225, 0.07) 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(90deg, rgba(245, 239, 225, 0.07) 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(135deg, #16294a 0%, #1d3557 55%, #24436b 100%);
+  box-shadow: 0 8px 22px rgba(29, 53, 87, 0.25);
+}
+.cabecera .titulo {
+  flex: 1;
+  min-width: 0;
+}
+.cabecera h1 {
+  margin: 0;
+  padding: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #f5efe1;
+}
+.cabecera p {
+  margin: 0.1rem 0 0.75rem;
+  font-style: italic;
+  color: rgba(245, 239, 225, 0.82);
+}
+
+/* Brújula: dos imágenes superpuestas, la esfera (brujula.svg) y la aguja
+   (aguja.svg). La aguja apunta al este si no se ejecuta brujula.js. */
+.cabecera .brujula {
+  position: relative;
+  flex: 0 0 96px;
+  width: 96px;
+  height: 96px;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+}
+.brujula img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.brujula .aguja {
+  transform: rotate(90deg);
+}
+
+/* Ruta: cada paso es una etapa unida a la siguiente por un camino punteado.
+   !important: Streamlit da margen y sangría propios a las listas. */
+.cabecera .ruta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 0.5rem;
+  list-style: none;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.cabecera .paso {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1 1 auto;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 0.9rem;
+  /* 0.78 de opacidad: contraste de al menos 4.5:1 en la zona más clara del degradado. */
+  color: rgba(245, 239, 225, 0.78);
+  white-space: nowrap;
+  cursor: default;
+}
+.cabecera .paso:last-child {
+  flex: 0 0 auto;
+}
+/* El camino punteado entre etapas. */
+.cabecera .paso:not(:last-child)::after {
+  content: "";
+  flex: 1;
+  min-width: 1.2rem;
+  margin: 0 0.4rem;
+  border-top: 2px dashed rgba(245, 239, 225, 0.35);
+}
+.paso .marca {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  border: 2px dashed rgba(245, 239, 225, 0.45);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+/* Etapas recorridas: marca de musgo y camino continuo. */
+.paso.hecho {
+  color: #f5efe1;
+}
+.paso.hecho .marca {
+  border: 2px solid #f5efe1;
+  background: #3f7d5c;
+  color: #ffffff;
+}
+.cabecera .paso.hecho::after {
+  border-top-style: solid;
+  border-top-color: rgba(245, 239, 225, 0.7);
+}
+/* Etapa actual: «estás aquí», en óxido y con un pulso alrededor. */
+.paso.actual {
+  color: #ffffff;
+  font-weight: 700;
+}
+.paso.actual .marca {
+  border: 2px solid #f5efe1;
+  background: #a8461f;
+  color: #ffffff;
+}
+.paso.actual .marca::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid #e07a4f;
+  animation: pulso 1.8s ease-out infinite;
+}
+@keyframes pulso {
+  from { transform: scale(0.75); opacity: 0.9; }
+  to { transform: scale(1.45); opacity: 0; }
+}
+/* En pantallas estrechas, la brújula se reduce (la ruta ya pasa a varias líneas sola). */
+@media (max-width: 900px) {
+  .cabecera .brujula { flex-basis: 72px; width: 72px; height: 72px; }
+}
+
+/* ---------- Barra lateral ---------- */
+/* Una rosa de los vientos tenue al pie, como marca de agua. El signo de menor del
+   SVG va codificado (%3C, y por simetría también el de mayor, %3E): Streamlit
+   descarta los estilos que lo contengan, incluso en un comentario. */
+[data-testid="stSidebar"] {
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='none' stroke='%231d3557' stroke-opacity='0.13' stroke-width='1.2'%3E%3Ccircle r='46'/%3E%3Ccircle r='38'/%3E%3Cpolygon points='0,-44 7,-7 44,0 7,7 0,44 -7,7 -44,0 -7,-7'/%3E%3Cpolygon points='0,-10 22,-22 10,0 22,22 0,10 -22,22 -10,0 -22,-22'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center bottom 1.5rem;
+  background-size: 190px;
+}
+
+/* ---------- Chat: cuaderno de bitácora ---------- */
+/* Cada burbuja; aria-label lo pone Streamlit. El asistente escribe con tinta
+   azul (borde izquierdo) y el usuario, en óxido (borde derecho). */
+[data-testid="stChatMessage"] {
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+  background: #fffaf0;
+  border: 1px solid #e2d6b8;
+}
+[data-testid="stChatMessage"]:has([aria-label="Chat message from assistant"]) {
+  border-left: 4px solid #1d3557;
+}
+[data-testid="stChatMessage"]:has([aria-label="Chat message from user"]) {
+  background: #f2e7cd;
+  border-color: #dfcfa8;
+  border-right: 4px solid #a8461f;
+}
+/* Avatares: la brújula sobre tinta azul y el usuario sobre óxido. */
+[data-testid="stChatMessage"]:has([aria-label="Chat message from assistant"])
+  [data-testid="stChatMessageAvatarCustom"] {
+  background: #1d3557;
+}
+[data-testid="stChatMessage"]:has([aria-label="Chat message from user"])
+  [data-testid="stChatMessageAvatarCustom"] {
+  background: #a8461f;
+}
+[data-testid="stChatMessageAvatarCustom"] * {
+  color: #ffffff !important;
+}
+
+/* ---------- Documentos: hojas de pergamino ---------- */
+/* Contenedores con key="documento_..." en app.py: Streamlit les añade la
+   clase st-key-documento_... Los bordes, algo más oscuros, imitan papel envejecido. */
+[class*="st-key-documento_"] {
+  background: #fffdf7;
+  box-shadow: inset 0 0 38px rgba(176, 138, 66, 0.16);
+}
+/* Títulos con letra de carta antigua y a escala del panel (los de Streamlit
+   están pensados para la página entera). */
+[class*="st-key-documento_"] h1,
+[class*="st-key-documento_"] h2,
+[class*="st-key-documento_"] h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #1d3557;
+}
+[class*="st-key-documento_"] h1 {
+  font-size: 1.5rem;
+  padding-top: 0.2rem;
+}
+[class*="st-key-documento_"] h2 {
+  font-size: 1.18rem;
+  padding-top: 0.8rem;
+  border-bottom: 1px dashed #c9a55a;
+}
+[class*="st-key-documento_"] h3 {
+  font-size: 1rem;
+}
+/* Tablas de casos de uso y tecnologías más compactas. */
+[class*="st-key-documento_"] table {
+  font-size: 0.86rem;
+}
+
+/* ---------- Movimiento reducido ---------- */
+/* Si el sistema pide menos animaciones, se quita el pulso (brujula.js tampoco anima). */
+@media (prefers-reduced-motion: reduce) {
+  .paso.actual .marca::after { animation: none; opacity: 0.6; }
+}

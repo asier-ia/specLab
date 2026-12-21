@@ -1,0 +1,18 @@
+# Credenciales: nunca en el repositorio.
+.env
+.streamlit/secrets.toml
+
+# Entornos virtuales y cachés de Python.
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Base vectorial: la crea la aplicación la primera vez que se genera el documento
+# técnico con cada proveedor, con la API key de la barra lateral.
+chroma_db/
+
+# Material de trabajo que no se publica: documentación interna, pruebas y plantillas.
+docs/
+tests/
+plantillas/

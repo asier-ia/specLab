@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100">
+  <!-- Aguja de la brújula, apuntando al norte. brujula.js la gira entera. -->
+  <polygon points="0,-34 4.5,0 -4.5,0" fill="#a8461f"/>
+  <polygon points="0,34 4.5,0 -4.5,0" fill="#1d3557"/>
+  <circle r="3.2" fill="#c9a55a" stroke="#1d3557" stroke-width="0.8"/>
+</svg>
